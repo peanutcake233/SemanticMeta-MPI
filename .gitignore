@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.env
+outputs/
+*.docx
+*.pkl
+*.npz
+*.pt
+*.pth
+*.safetensors
+data/*
+!data/examples.tsv
+resources/*
+!resources/word2vec_30.model
