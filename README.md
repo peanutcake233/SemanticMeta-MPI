@@ -2,11 +2,17 @@
 
 [简体中文](README.zh-CN.md)
 
-SemanticMeta-MPI studies metabolite–protein interactions using molecular graphs, protein sequences and biological annotations. This repository demonstrates the graph and sequence components with **GraphSequenceBaseline**, a binary classifier. Its example scores illustrate the software workflow only.
+SemanticMeta-MPI uses molecular graphs, protein sequences and biological annotations to predict metabolite–protein interactions.
 
 ## Model
 
-RDKit supplies 34 features per atom and the molecular adjacency matrix. Graph convolution aggregates neighboring atoms. A convolutional encoder processes 100-dimensional Word2Vec embeddings of overlapping protein 3-mers. Self-attention and cross-attention update the atom representations before masked mean pooling and classification.
+**Metabolite structure.** RDKit converts each SMILES string into a molecular graph with a 34-dimensional feature vector for each atom and an adjacency matrix.
+
+**Protein sequence.** The amino acid sequence is split into overlapping 3-mers. A pretrained Word2Vec model maps each 3-mer to a 100-dimensional vector.
+
+**Biological semantics.** Frozen BioBERT embeddings represent localization and disease labels for both metabolites and proteins. For each entity, the model averages the embeddings of matched localization labels and disease labels separately, then concatenates the two averages in that order to form a 1,536-dimensional semantic vector.
+
+**Interaction prediction.** Attention and gating mechanisms combine molecular graph, protein sequence and semantic features to predict whether a metabolite and a protein interact.
 
 ## Installation
 
