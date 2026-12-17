@@ -1,5 +1,3 @@
-# 依赖版本来自原实验环境 h-cpi39（Python 3.9.18）。
-# 根据本机的 CPU 或 CUDA 环境选择对应的 PyTorch 构建版本。
 torch==2.2.2
 numpy==1.26.4
 scipy==1.13.1
